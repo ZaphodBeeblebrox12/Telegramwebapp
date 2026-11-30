@@ -417,8 +417,11 @@
       const realised = Number(campaign.realised_pnl || 0);
       const pnlClass = realised < 0 ? 'negative' : '';
       const rawTitle = String(campaign.name || 'Trading Challenge');
-      const title = campaignKind(campaign)==='crypto' && rawTitle.trim().toLowerCase()==='crypto rush'
-        ? 'Crypto Heist' : rawTitle;
+      const isGlobalTradingLeague = campaignKind(campaign)==='general' &&
+        rawTitle.trim().toLowerCase()==='global multi-market challenge';
+      const title = isGlobalTradingLeague ? 'The Global Trading League' :
+        campaignKind(campaign)==='crypto' && rawTitle.trim().toLowerCase()==='crypto rush'
+          ? 'Crypto Heist' : rawTitle;
       const tradeHistory = Array.isArray(campaign.trade_history) ? campaign.trade_history : [];
       const desertRally = campaignIsDesertRally(campaign);
       const satoshiStash = campaignIsSatoshiStash(campaign);
@@ -464,7 +467,7 @@
       document.title = title + ' | TradeThesis';
       document.getElementById('challengeDetail').innerHTML =
         '<header class="page-head' + (desertRally?' desert-rally-page-head':'') + (satoshiStash?' satoshi-stash-page-head':'') + (barrelRun?' barrel-run-page-head':'') + '">' +
-          '<div class="eyebrow">Individual challenge · ' + escapeHtml(campaign.asset_class || campaign.instrument || 'Trading campaign') + '</div>' +
+          '<div class="eyebrow">' + (isGlobalTradingLeague ? 'TRADETHESIS · GLOBAL SERIES' : 'Individual challenge · ' + escapeHtml(campaign.asset_class || campaign.instrument || 'Trading campaign')) + '</div>' +
           '<h1>' + escapeHtml(title) + '</h1>' +
           '<p>' + escapeHtml(campaign.description || campaign.brief || (satoshiStash ? 'Five digital assets orbit one secure vault. One shared target.' : 'Campaign progress and trade history.')) + '</p>' +
           '<div class="meta-line"><span class="state-pill ' + status.className + '">' + status.label + '</span><span>' + escapeHtml(campaign.instrument || campaign.asset_class || 'MARKET') + '</span></div>' +
