@@ -470,6 +470,10 @@
           '<div class="meta-line"><span class="state-pill ' + status.className + '">' + status.label + '</span><span>' + escapeHtml(campaign.instrument || campaign.asset_class || 'MARKET') + '</span></div>' +
           (satoshiStash ? satoshiStashDetailCoins() : '') + (barrelRun ? barrelRunDetailMarkets() : '') + (barrelRun && progressWidth>=99.99 ? '<div class="br-detail-victory">🏁 BARREL RUN VICTORY · TARGET CLEARED</div>' : '') + launchNote +
         '</header>' +
+        '<section class="panel challenge-rules"><h2>The Rules of the Challenge</h2>' +
+          '<p>Your challenge starts with an initial balance and a defined risk setting. As trades close, realised profits and losses update your campaign balance.</p>' +
+          '<p>Each new position is sized using your latest realised campaign balance and the challenge\'s configured risk percentage. Campaign progress is calculated from realised results using FIFO (first in, first out) accounting.</p>' +
+        '</section>' +
         '<section class="panel' + (desertRally?' desert-rally-detail':'') + (satoshiStash?' satoshi-stash-detail':'') + (barrelRun?' barrel-run-detail':'') + '">' +
           financialMarkup +
           progressHeadMarkup +
@@ -487,7 +491,6 @@
           '<div class="outcome-line">STATUS · ' + escapeHtml(status.label) + ' &nbsp;·&nbsp; ' + escapeHtml(numberFormat(tradeHistory.length)) + ' TRADE RECORDS</div>' +
         '</section>' +
         '<section class="panel"><h2>Trade history</h2>' + renderTradeHistory(tradeHistory, currency) + '</section>' +
-        '<p class="note">' + escapeHtml(data.basis_note || 'Campaign balance and performance are based on the published challenge ledger.') + '</p>' +
         generated;
       document.getElementById('loadingState').hidden = true;
       document.getElementById('challengeDetail').hidden = false;
