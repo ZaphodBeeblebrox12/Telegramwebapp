@@ -162,10 +162,10 @@
     .global-pocket .global-pocket-status{font:800 8px "DM Mono",monospace;letter-spacing:.12em;color:#bde8bf;border:1px solid #527c60;padding:5px 7px}
     .global-pocket .global-pocket-status.upcoming{color:#e5d29d;border-color:#927d4f}
     .global-pocket .global-pocket-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:15px 0 12px}
-    .global-pocket .global-pocket-heading.globe-heading{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:8px}
-    .global-pocket .globe-heading>div:first-child{min-width:0}
-    .global-pocket .global-pocket-globe{display:block;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 7px 10px rgba(0,0,0,.22));pointer-events:none}
-    .global-pocket .globe-heading .global-pocket-balance{text-align:left;max-width:100%;margin-top:12px}
+    .global-pocket .global-pocket-heading.globe-heading{display:block;position:relative;isolation:isolate}
+    .global-pocket .globe-heading>div:first-child{position:relative;z-index:1;width:100%}
+    .global-pocket .global-pocket-globe{position:absolute;z-index:0;right:-7px;top:-8px;display:block;width:160px;height:160px;object-fit:contain;opacity:.46;mix-blend-mode:screen;mask-image:radial-gradient(ellipse at 53% 39%,#000 34%,rgba(0,0,0,.84) 52%,rgba(0,0,0,.34) 70%,transparent 86%);-webkit-mask-image:radial-gradient(ellipse at 53% 39%,#000 34%,rgba(0,0,0,.84) 52%,rgba(0,0,0,.34) 70%,transparent 86%);filter:drop-shadow(0 0 8px rgba(205,175,100,.12));pointer-events:none}
+    .global-pocket .globe-heading .global-pocket-balance{text-align:left;max-width:none;margin-top:12px}
     .global-pocket .global-pocket-kicker{font:800 8px "DM Mono",monospace;letter-spacing:.15em;color:#9fc9a9}
     .global-pocket .global-pocket-heading h2{font:900 clamp(20px,5.8vw,27px)/1.02 "DM Sans",Arial,sans-serif;letter-spacing:-.045em;margin:6px 0 7px;color:#e6f6e8}
     .global-pocket .global-pocket-heading p{font-size:10px;line-height:1.45;color:#bdd0c0;max-width:390px;margin:0}
@@ -250,8 +250,8 @@
       .campaign-hero.general.global-pocket{padding:13px 12px}
       .global-pocket .global-pocket-heading{align-items:flex-start;gap:8px}
       .global-pocket .global-pocket-heading h2{font-size:20px}
-      .global-pocket .global-pocket-heading.globe-heading{grid-template-columns:minmax(0,1fr) 88px;gap:4px}
-      .global-pocket .global-pocket-globe{width:88px;height:88px;margin-right:-5px}
+      .global-pocket .global-pocket-heading.globe-heading{display:block}
+      .global-pocket .global-pocket-globe{width:142px;height:142px;right:-5px;top:-7px;opacity:.42}
       .global-pocket .global-pocket-balance strong{font-size:17px}
       .global-pocket .global-pocket-markets span{font-size:6.5px;padding:5px 6px}
       .global-pocket .global-pocket-metrics{gap:5px}
