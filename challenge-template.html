@@ -137,6 +137,7 @@
     .trade-status{font:9px "DM Mono",monospace;color:var(--muted);text-transform:uppercase}
     .trade-pnl{font:700 10px "DM Mono",monospace;color:#587650;text-align:right}
     .trade-pnl.negative{color:#a64b42}
+    .trade-pnl.unavailable{color:var(--muted)}
     .empty-state,.error-state{padding:24px 16px;text-align:center;background:var(--white);border:1px dashed var(--line);color:var(--muted);font-size:12px;line-height:1.6}
     .empty-state strong,.error-state strong{display:block;font:600 19px "Playfair Display",serif;color:var(--ink);margin-bottom:6px}
     .note{font-size:10px;line-height:1.55;color:var(--muted);margin:12px 0}
@@ -389,14 +390,20 @@
       const sorted = trades.slice().sort((a,b) => Date.parse(b.opened_at || '') - Date.parse(a.opened_at || ''));
       return sorted.map(trade => {
         const status = String(trade.status || 'OPEN').toUpperCase();
+        const pnlUnavailable = trade.sizing_status === 'UNAVAILABLE';
         const pnl = Number(trade.realised_pnl || 0);
-        const pnlClass = pnl > 0 ? '' : pnl < 0 ? 'negative' : '';
-        const pnlText = (pnl > 0 ? '+' : pnl < 0 ? '−' : '') + money(Math.abs(pnl), currency);
+        const pnlClass = pnlUnavailable ? 'unavailable' : pnl > 0 ? '' : pnl < 0 ? 'negative' : '';
+        const pnlText = pnlUnavailable
+          ? 'P&L UNAVAILABLE'
+          : (pnl > 0 ? '+' : pnl < 0 ? '−' : '') + money(Math.abs(pnl), currency);
         const leverage = Number(trade.leverage_multiplier) > 0 ? numberFormat(trade.leverage_multiplier) + ':1' : '—';
         const quantity = Number(trade.quantity);
+        const sizingReason = String(trade.sizing_reason || '').trim();
         const sizeMeta = trade.sizing_status === 'SIZED' && Number.isFinite(quantity)
           ? '<span>SIZE ' + escapeHtml(numberFormat(quantity)) + ' ' + escapeHtml(trade.quantity_label || 'units') + '</span>'
-          : trade.sizing_status === 'UNAVAILABLE' ? '<span>SIZE UNAVAILABLE</span>' : '';
+          : trade.sizing_status === 'UNAVAILABLE'
+            ? '<span' + (sizingReason ? ' title="' + escapeHtml(sizingReason) + '"' : '') + '>SIZE UNAVAILABLE</span>'
+            : '';
         const riskMeta = Number(trade.risk_percentage) > 0
           ? '<span>RISK ' + escapeHtml(numberFormat(trade.risk_percentage)) + '%</span>' : '';
         return '<article class="trade-row">' +
@@ -404,7 +411,7 @@
           '<span class="trade-side">' + escapeHtml(trade.side || '—') + '</span></div>' +
           '<time class="trade-date">' + escapeHtml(dateLabel(trade.opened_at, { day:'2-digit', month:'short', year:'numeric' })) + '</time></div>' +
           '<div class="trade-meta"><span>ENTRY ' + escapeHtml(price(trade.entry_price)) + '</span><span>EXIT ' + escapeHtml(price(trade.exit_price)) + '</span><span>LEVERAGE ' + escapeHtml(leverage) + '</span>' + sizeMeta + riskMeta + '</div>' +
-          '<div class="trade-bottom"><span class="trade-status">' + escapeHtml(status) + '</span><strong class="trade-pnl ' + pnlClass + '">' + escapeHtml(pnlText) + (status === 'CLOSED' ? ' REALISED' : '') + '</strong></div>' +
+          '<div class="trade-bottom"><span class="trade-status">' + escapeHtml(status) + '</span><strong class="trade-pnl ' + pnlClass + '">' + escapeHtml(pnlText) + (status === 'CLOSED' && !pnlUnavailable ? ' REALISED' : '') + '</strong></div>' +
           '</article>';
       }).join('');
     }
