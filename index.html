@@ -458,6 +458,37 @@
     .tool-tile h3{font:600 15px "Playfair Display",serif;margin:0 0 4px}.tool-tile p{font-size:10px;color:var(--muted);line-height:1.4;margin:0;max-width:145px}
     .tile-icon.terracotta{background:#f2dfd5;color:var(--terra)}.tile-icon.sage{background:var(--sage2);color:#526754}.tile-icon.gold{background:#f1e7d2;color:#9b783d}.tile-icon.ink{background:#e3e4dd;color:var(--ink)}
     .tile-number{position:absolute;right:12px;top:12px;font:9px "DM Mono",monospace;color:#aaa}
+    .fx-hours-panel{padding:13px}
+    .fx-hours-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;margin-bottom:11px;background:#eee9df;border:1px solid var(--line)}
+    .fx-hours-clock-label,.fx-hours-zone{display:block;font:800 8px "DM Mono",monospace;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+    .fx-hours-clock{display:block;font:700 23px/1.15 "DM Mono",monospace;letter-spacing:-.04em;color:var(--ink);margin:5px 0 3px}
+    .fx-hours-zone{font-size:8px;letter-spacing:.035em;text-transform:none}
+    .fx-market-state{flex:0 0 auto;text-align:right;max-width:48%}
+    .fx-market-state strong{display:block;font:900 9px "DM Mono",monospace;letter-spacing:.045em;color:#4f7559}
+    .fx-market-state small{display:block;font:8px/1.4 "DM Mono",monospace;color:var(--muted);margin-top:5px}
+    .fx-market-state.closed strong{color:#9b664c}
+    .fx-hours-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+    .fx-hours-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 3px;border-bottom:1px solid var(--line)}
+    .fx-hours-row.is-open{background:linear-gradient(90deg,rgba(116,133,116,.11),transparent 75%);box-shadow:inset 2px 0 #748574;padding-left:9px}
+    .fx-hours-session{display:flex;align-items:center;gap:9px;min-width:0}
+    .fx-hours-code{width:31px;height:31px;flex:0 0 auto;display:grid;place-items:center;background:#e8e3d9;border:1px solid var(--line);color:#5a6257;font:900 8px "DM Mono",monospace}
+    .fx-hours-row.is-open .fx-hours-code{background:#e1eadf;border-color:#b8c9b2;color:#4a6b4e}
+    .fx-hours-name{font:700 12px "DM Sans",sans-serif;color:var(--ink)}
+    .fx-hours-pairs{font:8px "DM Mono",monospace;color:var(--muted);margin-top:3px}
+    .fx-hours-details{text-align:right;min-width:0}
+    .fx-hours-time{font:800 10px "DM Mono",monospace;color:var(--ink);white-space:nowrap}
+    .fx-hours-state{display:inline-block;margin-top:4px;font:800 7px "DM Mono",monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+    .fx-hours-row.is-open .fx-hours-state{color:#557b5b}
+    .fx-hours-row.is-next .fx-hours-state{color:#a07839}
+    .fx-hours-countdown{font:8px "DM Mono",monospace;color:var(--muted);margin-top:3px}
+    .fx-hours-progress{height:3px;background:#e4dfd5;margin-top:7px;overflow:hidden}
+    .fx-hours-progress i{display:block;height:100%;background:#78927a}
+    .fx-hours-overlap{margin-top:11px;padding:10px 11px;background:#e9eee5;border-left:3px solid #748574;color:#485b49}
+    .fx-hours-overlap strong{display:block;font:900 9px "DM Mono",monospace;letter-spacing:.05em}
+    .fx-hours-overlap p{font-size:9px;line-height:1.45;color:#657365;margin:5px 0 0}
+    .fx-hours-overlap.quiet{background:#f0ece4;border-left-color:#b39a6c;color:#746445}
+    .fx-hours-overlap.quiet p{color:#817969}
+    @media(max-width:360px){.fx-hours-clock{font-size:20px}.fx-hours-time{font-size:9px}.fx-hours-row{gap:5px}.fx-hours-code{width:28px;height:28px}}
     .editorial-strip{margin-top:15px;background:var(--sage2);padding:15px 16px;display:flex;align-items:center;gap:13px}
     .editorial-strip .seal{width:38px;height:38px;border:1px solid #9ba995;border-radius:50%;display:grid;place-items:center;color:#526754;font:19px "Playfair Display",serif;flex:none}
     .editorial-strip strong{display:block;font:600 13px "Playfair Display",serif;margin-bottom:3px}.editorial-strip span{font-size:10px;color:#5e6c5d;line-height:1.4;display:block}
@@ -633,6 +664,7 @@
         <button class="tool-tile" onclick="openTool('rr')"><span class="tile-number">02</span><span class="tile-icon sage">⇄</span><h3>Risk / reward</h3><p>See the relationship before execution.</p></button>
         <button class="tool-tile" onclick="openTool('margin')"><span class="tile-number">03</span><span class="tile-icon gold">◫</span><h3>Margin guide</h3><p>Estimate exposure and required margin.</p></button>
         <button class="tool-tile" onclick="openTool('pip')"><span class="tile-number">04</span><span class="tile-icon ink">⌁</span><h3>Pip value</h3><p>Understand price movement in account terms.</p></button>
+        <button class="tool-tile" onclick="openTool('fxhours')"><span class="tile-number">05</span><span class="tile-icon sage">◷</span><h3>Forex market hours</h3><p>Sessions and overlaps in your local time.</p></button>
       </div>
       <div class="editorial-strip"><div class="seal">∴</div><div><strong>From observation to conviction.</strong><span>Notice the market. Compare the evidence. Apply a plan. Review the result.</span></div></div>
       <div class="footer">TRADETHESIS · CONVICTION BEFORE EXECUTION</div>
@@ -651,6 +683,7 @@
         <button class="tool-tile" onclick="openTool('rr')"><span class="tile-icon sage">⇄</span><h3>Risk / reward</h3><p>Compare potential reward with planned risk.</p></button>
         <button class="tool-tile" onclick="openTool('margin')"><span class="tile-icon gold">◫</span><h3>Margin guide</h3><p>Estimate notional exposure and margin.</p></button>
         <button class="tool-tile" onclick="openTool('pip')"><span class="tile-icon ink">⌁</span><h3>Pip value</h3><p>Estimate pip value for common FX pairs.</p></button>
+        <button class="tool-tile" onclick="openTool('fxhours')"><span class="tile-icon sage">◷</span><h3>Forex market hours</h3><p>See sessions and overlaps in your local time.</p></button>
       </div>
       <div class="footer">CALCULATE · CHECK · DECIDE</div>
     </section>
@@ -789,9 +822,21 @@
       margin: `<div class="page-head"><div class="eyebrow">Exposure · 03</div><h1>Margin guide</h1><p>Estimate notional exposure and indicative margin from leverage. Actual broker requirements vary.</p></div>
         <div class="panel"><h3>Estimate exposure</h3><div class="field"><label>Position units</label><input id="mUnits" type="number" min="0" step="any" value="1000"></div><div class="field"><label>Price per unit</label><input id="mPrice" type="number" min="0" step="any" value="1.08"></div><div class="field"><label>Leverage (e.g. 20 for 20:1)</label><input id="mLev" type="number" min="0.0001" step="any" value="20"></div><button class="primary" onclick="calculateMargin()">ESTIMATE MARGIN</button><div class="result" id="marginResult"></div><p class="note">Assumes price × units gives notional value in your account currency. Excludes broker-specific margin tiers, conversion and fees.</p></div>`,
       pip: `<div class="page-head"><div class="eyebrow">Foreign exchange · 04</div><h1>Pip value</h1><p>Estimate pip value for a standard FX pip. This simplified calculator assumes your quote currency is your account currency.</p></div>
-        <div class="panel"><h3>Calculate pip value</h3><div class="field"><label>Units of base currency</label><input id="pipUnits" type="number" min="0" step="any" value="10000"></div><div class="field"><label>Pip size</label><select id="pipSize"><option value="0.0001">0.0001 — most FX pairs</option><option value="0.01">0.01 — JPY-quoted pairs</option></select></div><button class="primary" onclick="calculatePip()">CALCULATE PIP VALUE</button><div class="result" id="pipResult"></div><p class="note">For cross-currency pairs, convert quote currency to your account currency. Some instruments use different tick or pip conventions.</p></div>`
+        <div class="panel"><h3>Calculate pip value</h3><div class="field"><label>Units of base currency</label><input id="pipUnits" type="number" min="0" step="any" value="10000"></div><div class="field"><label>Pip size</label><select id="pipSize"><option value="0.0001">0.0001 · most FX pairs</option><option value="0.01">0.01 · JPY-quoted pairs</option></select></div><button class="primary" onclick="calculatePip()">CALCULATE PIP VALUE</button><div class="result" id="pipResult"></div><p class="note">For cross-currency pairs, convert quote currency to your account currency. Some instruments use different tick or pip conventions.</p></div>`,
+      fxhours: `<div class="page-head"><div class="eyebrow">Market timing · 05</div><h1>Forex market hours</h1><p>Track the four major trading sessions, see which markets are open and spot session overlaps in your local time.</p></div>
+        <div class="panel fx-hours-panel">
+          <div class="fx-hours-summary" id="fxHoursSummary" aria-live="polite"></div>
+          <div class="fx-hours-list" id="fxHoursSessions"></div>
+          <div class="fx-hours-overlap quiet" id="fxHoursOverlap" aria-live="polite"></div>
+          <p class="note">Session windows follow the typical local trading-centre hours. Times adjust automatically for daylight saving where applicable. Broker hours and holiday schedules can differ.</p>
+        </div>`
     };
-    function renderTool(type){document.getElementById('toolContent').innerHTML=toolTemplates[type]||'';}
+    let fxHoursTimer=null;
+    function renderTool(type){
+      if(fxHoursTimer){clearInterval(fxHoursTimer);fxHoursTimer=null;}
+      document.getElementById('toolContent').innerHTML=toolTemplates[type]||'';
+      if(type==='fxhours'){updateForexMarketHours();fxHoursTimer=setInterval(updateForexMarketHours,15000);}
+    }
     function num(id){return Number(document.getElementById(id).value)}
     function showResult(id,label,value,detail){const el=document.getElementById(id);el.innerHTML='<div class="result-label">'+label+'</div><strong>'+value+'</strong><small>'+detail+'</small>';el.classList.add('show')}
     function fmt(n){return new Intl.NumberFormat(undefined,{maximumFractionDigits:4}).format(n)}
@@ -809,6 +854,166 @@
     }
     function calculateMargin(){const u=num('mUnits'),p=num('mPrice'),l=num('mLev');if(!(u>0&&p>0&&l>0)){showResult('marginResult','Check your inputs','—','All values must be greater than zero.');return}const n=u*p;showResult('marginResult','Indicative margin',fmt(n/l),'Notional exposure: '+fmt(n)+' · Leverage: '+fmt(l)+':1');}
     function calculatePip(){const u=num('pipUnits'),s=num('pipSize');if(!(u>0&&s>0)){showResult('pipResult','Check your inputs','—','Enter a positive position size.');return}showResult('pipResult','Pip value in quote currency',fmt(u*s),'Units × pip size. Convert the quote currency when it differs from your account currency.');}
+
+    const FX_HOUR_SESSIONS=[
+      {name:'Sydney',code:'SYD',zone:'Australia/Sydney',open:7,close:16,pairs:'AUD · NZD'},
+      {name:'Tokyo',code:'TYO',zone:'Asia/Tokyo',open:9,close:18,pairs:'JPY · AUD · NZD'},
+      {name:'London',code:'LON',zone:'Europe/London',open:8,close:17,pairs:'EUR · GBP · CHF'},
+      {name:'New York',code:'NYC',zone:'America/New_York',open:8,close:17,pairs:'USD · CAD'}
+    ];
+    const FX_DAY_INDEX={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    function fxZonedParts(date,zone){
+      const parts=new Intl.DateTimeFormat('en-US',{
+        timeZone:zone,year:'numeric',month:'numeric',day:'numeric',
+        weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'
+      }).formatToParts(date);
+      const values={};
+      for(const part of parts) if(part.type!=='literal') values[part.type]=part.value;
+      return {year:Number(values.year),month:Number(values.month),day:Number(values.day),
+        weekday:values.weekday,hour:Number(values.hour),minute:Number(values.minute)};
+    }
+    function fxAddDateDays(parts,days){
+      const d=new Date(Date.UTC(parts.year,parts.month-1,parts.day+days));
+      return {year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate()};
+    }
+    function fxZonedLocalEpoch(dateParts,minuteOfDay,zone){
+      const hour=Math.floor(minuteOfDay/60),minute=minuteOfDay%60;
+      const target=Date.UTC(dateParts.year,dateParts.month-1,dateParts.day,hour,minute);
+      let guess=target;
+      for(let i=0;i<5;i++){
+        const actualParts=fxZonedParts(new Date(guess),zone);
+        const represented=Date.UTC(actualParts.year,actualParts.month-1,actualParts.day,actualParts.hour,actualParts.minute);
+        const delta=target-represented;
+        guess+=delta;
+        if(delta===0) break;
+      }
+      return guess;
+    }
+    function fxGetSessionWindow(session,now){
+      const local=fxZonedParts(now,session.zone);
+      for(let offset=0;offset<=8;offset++){
+        const date=fxAddDateDays(local,offset);
+        const day=new Date(Date.UTC(date.year,date.month-1,date.day)).getUTCDay();
+        if(day===0||day===6) continue;
+        const start=fxZonedLocalEpoch(date,session.open*60,session.zone);
+        const end=fxZonedLocalEpoch(date,session.close*60,session.zone);
+        if(now.getTime()>=start&&now.getTime()<end) return {start,end,isCurrent:true};
+        if(start>=now.getTime()) return {start,end,isCurrent:false};
+      }
+      return null;
+    }
+    function fxIsForexWeekOpen(now){
+      const p=fxZonedParts(now,'America/New_York');
+      const day=FX_DAY_INDEX[p.weekday],minute=p.hour*60+p.minute;
+      if(day===0) return minute>=17*60;
+      if(day===6) return false;
+      if(day===5) return minute<17*60;
+      return true;
+    }
+    function fxNextWeeklyOpen(now){
+      const p=fxZonedParts(now,'America/New_York');
+      const day=FX_DAY_INDEX[p.weekday],minute=p.hour*60+p.minute;
+      let days=0;
+      if(day===0) days=minute<17*60?0:7;
+      else if(day===6) days=1;
+      else if(day===5&&minute>=17*60) days=2;
+      else days=(7-day)%7;
+      const date=fxAddDateDays(p,days);
+      return fxZonedLocalEpoch(date,17*60,'America/New_York');
+    }
+    function fxDuration(ms){
+      const total=Math.max(0,Math.ceil(ms/60000));
+      const days=Math.floor(total/1440),hours=Math.floor((total%1440)/60),mins=total%60;
+      if(days>0) return days+'d '+hours+'h';
+      if(hours>0) return hours+'h '+mins+'m';
+      return mins+'m';
+    }
+    function fxTimeZoneShort(date,zone){
+      const parts=new Intl.DateTimeFormat(undefined,{timeZone:zone,timeZoneName:'short'}).formatToParts(date);
+      return (parts.find(p=>p.type==='timeZoneName')||{}).value||zone;
+    }
+    function fxFormatTime(date,zone){
+      return new Intl.DateTimeFormat(undefined,{timeZone:zone,hour:'numeric',minute:'2-digit'}).format(date);
+    }
+    function fxFormatDateTime(date,zone){
+      return new Intl.DateTimeFormat(undefined,{timeZone:zone,weekday:'short',hour:'numeric',minute:'2-digit'}).format(date);
+    }
+    function fxFormatSessionRange(start,end,zone){
+      const a=fxZonedParts(new Date(start),zone),b=fxZonedParts(new Date(end),zone);
+      if(a.year===b.year&&a.month===b.month&&a.day===b.day)
+        return fxFormatTime(new Date(start),zone)+' - '+fxFormatTime(new Date(end),zone);
+      return fxFormatDateTime(new Date(start),zone)+' - '+fxFormatDateTime(new Date(end),zone);
+    }
+    function updateForexMarketHours(){
+      const summary=document.getElementById('fxHoursSummary');
+      const list=document.getElementById('fxHoursSessions');
+      const overlap=document.getElementById('fxHoursOverlap');
+      if(!summary||!list||!overlap) return;
+      try{
+        const now=new Date();
+        const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+        const localTime=new Intl.DateTimeFormat(undefined,{timeZone:zone,hour:'numeric',minute:'2-digit',second:'2-digit'}).format(now);
+        const localDate=new Intl.DateTimeFormat(undefined,{timeZone:zone,weekday:'long',day:'numeric',month:'short',year:'numeric'}).format(now);
+        const isOpen=fxIsForexWeekOpen(now);
+        const active=[];
+        const sessions=FX_HOUR_SESSIONS.map(session=>{
+          const window=fxGetSessionWindow(session,now);
+          const isActive=Boolean(isOpen&&window&&window.isCurrent);
+          if(isActive) active.push(session.name);
+          return {session,window,isActive};
+        });
+        const openWeekly=fxNextWeeklyOpen(now);
+        const marketMessage=isOpen?'FOREX MARKET OPEN':'WEEKEND MARKET BREAK';
+        const marketDetail=isOpen
+          ?(active.length?active.length+' major session'+(active.length===1?'':'s')+' active':'Between major sessions')
+          :'Reopens '+fxFormatDateTime(new Date(openWeekly),zone);
+        const timeZoneLabel=zone.replace(/_/g,' ')+' · '+fxTimeZoneShort(now,zone);
+        summary.innerHTML='<div><span class="fx-hours-clock-label">YOUR LOCAL TIME</span><strong class="fx-hours-clock">'+escapeHtml(localTime)+'</strong><span class="fx-hours-zone">'+escapeHtml(timeZoneLabel)+' · '+escapeHtml(localDate)+'</span></div>'+
+          '<div class="fx-market-state '+(isOpen?'':'closed')+'"><strong>'+(isOpen?'● '+marketMessage:'○ '+marketMessage)+'</strong><small>'+escapeHtml(marketDetail)+'</small></div>';
+        list.innerHTML=sessions.map(item=>{
+          const s=item.session,w=item.window;
+          const timeRange=w?fxFormatSessionRange(w.start,w.end,zone):'Schedule unavailable';
+          let status='CLOSED',detail='Outside session hours',stateClass='',progress=0;
+          if(!isOpen){
+            status='WEEKEND BREAK';
+            detail='Resumes with the forex week';
+          }else if(item.isActive){
+            status='OPEN NOW';
+            detail='Closes in '+fxDuration(w.end-now.getTime());
+            stateClass='is-open';
+            progress=Math.max(0,Math.min(100,((now.getTime()-w.start)/(w.end-w.start))*100));
+          }else if(w){
+            const until=w.start-now.getTime();
+            status=until<12*60*60*1000?'UP NEXT':'CLOSED';
+            detail='Opens in '+fxDuration(until);
+            stateClass=until<12*60*60*1000?'is-next':'';
+          }
+          return '<div class="fx-hours-row '+stateClass+'">'+
+            '<div class="fx-hours-session"><span class="fx-hours-code">'+s.code+'</span><div><div class="fx-hours-name">'+s.name+'</div><div class="fx-hours-pairs">'+s.pairs+'</div></div></div>'+
+            '<div class="fx-hours-details"><div class="fx-hours-time">'+timeRange+'</div><span class="fx-hours-state">'+status+'</span><div class="fx-hours-countdown">'+detail+'</div>'+
+            (item.isActive?'<div class="fx-hours-progress"><i style="width:'+progress+'%"></i></div>':'')+
+            '</div></div>';
+        }).join('');
+        if(active.length>=2){
+          overlap.className='fx-hours-overlap';
+          overlap.innerHTML='<strong>'+active.join(' + ')+' OVERLAP</strong><p>More than one major session is open. The London and New York overlap is typically the busiest period for forex trading.</p>';
+        }else if(active.length===1){
+          overlap.className='fx-hours-overlap quiet';
+          overlap.innerHTML='<strong>'+active[0].toUpperCase()+' SESSION IS OPEN</strong><p>The next overlap begins when another major trading centre opens. Activity varies by currency pair and market conditions.</p>';
+        }else{
+          const next=sessions.filter(x=>x.window&&!x.isActive).sort((a,b)=>a.window.start-b.window.start)[0];
+          overlap.className='fx-hours-overlap quiet';
+          overlap.innerHTML=isOpen&&next
+            ?'<strong>BETWEEN MAJOR SESSIONS</strong><p>Next up: '+next.session.name+' in '+fxDuration(next.window.start-now.getTime())+'.</p>'
+            :'<strong>WEEKEND CLOSE</strong><p>The retail forex week typically runs from Sunday 5:00 PM to Friday 5:00 PM New York time. Your broker may use different holiday or maintenance hours.</p>';
+        }
+      }catch(error){
+        summary.innerHTML='<div><span class="fx-hours-clock-label">LOCAL TIME ZONE UNAVAILABLE</span><strong class="fx-hours-clock">--:--</strong><span class="fx-hours-zone">Enable time-zone support in your browser.</span></div>';
+        list.innerHTML='';
+        overlap.className='fx-hours-overlap quiet';
+        overlap.textContent='Session times could not be calculated on this device.';
+      }
+    }
 
     function campaignMoney(value,currency){
       const amount=Number(value||0);
