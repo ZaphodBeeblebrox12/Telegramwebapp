@@ -21,6 +21,8 @@
     .brand img{width:38px;height:38px;object-fit:contain}
     .youtube-live-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e2b1a6;border-radius:3px;background:#f7e5df;color:#b6372b;text-decoration:none;font:900 9px "DM Mono",monospace;letter-spacing:.09em;white-space:nowrap;box-shadow:0 2px 6px rgba(130,50,35,.06)}
     .youtube-live-badge[hidden]{display:none!important}
+    .youtube-live-badge.is-starting{background:#f4ecd9;border-color:#dcc58e;color:#85662b;box-shadow:0 2px 6px rgba(120,87,33,.06)}
+    .youtube-live-badge.is-starting .youtube-live-dot{background:#bf9445;box-shadow:0 0 0 3px rgba(191,148,69,.14)}
     .youtube-live-badge svg{width:17px;height:12px;flex:0 0 auto}
     .youtube-live-dot{width:6px;height:6px;border-radius:50%;background:#ce2d23;box-shadow:0 0 0 3px rgba(206,45,35,.12);animation:youtubeLivePulse 1.5s ease-in-out infinite}
     @keyframes youtubeLivePulse{0%,100%{opacity:1}50%{opacity:.42}}
@@ -582,6 +584,7 @@
         }
         const show=(isLive||isStarting)&&!!safeUrl;
         badge.hidden=!show;
+        badge.classList.toggle('is-starting',isStarting&&show);
         if(show){
           badge.href=safeUrl;
           badge.querySelector('.youtube-live-label').textContent=isLive?'LIVE NOW':'STREAM STARTING';
