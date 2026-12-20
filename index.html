@@ -18,7 +18,13 @@
     .topbar{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
     .brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
     .brand-mark{width:46px;height:46px;padding:0;display:block;flex:0 0 auto;object-fit:contain;border-radius:50%}
-    .status{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em}
+    .status{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.08em;text-align:right}
+    .youtube-live-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e2b1a6;border-radius:3px;background:#f7e5df;color:#b6372b;text-decoration:none;font:900 9px "DM Mono",monospace;letter-spacing:.09em;white-space:nowrap;box-shadow:0 2px 6px rgba(130,50,35,.06)}
+    .youtube-live-badge[hidden]{display:none!important}
+    .youtube-live-badge svg{width:17px;height:12px;flex:0 0 auto}
+    .youtube-live-dot{width:6px;height:6px;border-radius:50%;background:#ce2d23;box-shadow:0 0 0 3px rgba(206,45,35,.12);animation:youtubeLivePulse 1.5s ease-in-out infinite}
+    @keyframes youtubeLivePulse{0%,100%{opacity:1}50%{opacity:.42}}
+    @media(max-width:360px){.youtube-live-badge{padding:6px 7px;gap:5px;font-size:8px}.youtube-live-badge svg{width:15px}}
     .view{display:none;animation:appear .22s ease}.view.active{display:block}@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
     .eyebrow{font:10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.15em;color:var(--terra)}
     h1,h2,h3,p{margin-top:0}.intro{padding:28px 0 22px}.intro h1{font:600 35px/1.07 "Playfair Display",serif;letter-spacing:-.7px;margin:9px 0 10px;max-width:390px}.intro p{color:var(--muted);font-size:13px;line-height:1.6;max-width:360px;margin:0}
@@ -154,6 +160,10 @@
     .global-pocket .global-pocket-status{font:800 8px "DM Mono",monospace;letter-spacing:.12em;color:#bde8bf;border:1px solid #527c60;padding:5px 7px}
     .global-pocket .global-pocket-status.upcoming{color:#e5d29d;border-color:#927d4f}
     .global-pocket .global-pocket-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:15px 0 12px}
+    .global-pocket .global-pocket-heading.globe-heading{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:8px}
+    .global-pocket .globe-heading>div:first-child{min-width:0}
+    .global-pocket .global-pocket-globe{display:block;width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 7px 10px rgba(0,0,0,.22));pointer-events:none}
+    .global-pocket .globe-heading .global-pocket-balance{text-align:left;max-width:100%;margin-top:12px}
     .global-pocket .global-pocket-kicker{font:800 8px "DM Mono",monospace;letter-spacing:.15em;color:#9fc9a9}
     .global-pocket .global-pocket-heading h2{font:900 clamp(20px,5.8vw,27px)/1.02 "DM Sans",Arial,sans-serif;letter-spacing:-.045em;margin:6px 0 7px;color:#e6f6e8}
     .global-pocket .global-pocket-heading p{font-size:10px;line-height:1.45;color:#bdd0c0;max-width:390px;margin:0}
@@ -238,6 +248,8 @@
       .campaign-hero.general.global-pocket{padding:13px 12px}
       .global-pocket .global-pocket-heading{align-items:flex-start;gap:8px}
       .global-pocket .global-pocket-heading h2{font-size:20px}
+      .global-pocket .global-pocket-heading.globe-heading{grid-template-columns:minmax(0,1fr) 88px;gap:4px}
+      .global-pocket .global-pocket-globe{width:88px;height:88px;margin-right:-5px}
       .global-pocket .global-pocket-balance strong{font-size:17px}
       .global-pocket .global-pocket-markets span{font-size:6.5px;padding:5px 6px}
       .global-pocket .global-pocket-metrics{gap:5px}
@@ -598,7 +610,11 @@
   <main class="app">
     <header class="topbar">
       <div class="brand"><img class="brand-mark" src="./assets/tradethesis-mark.svg?v=2" alt="" aria-hidden="true"><span>TradeThesis</span></div>
-      <div class="status">CONVICTION BEFORE EXECUTION</div>
+      <div class="status" id="headerBrandStatus">CONVICTION BEFORE EXECUTION</div>
+      <a class="youtube-live-badge" id="youtubeLiveBadge" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="Watch TradeThesis live on YouTube">
+        <svg viewBox="0 0 20 14" aria-hidden="true"><path fill="currentColor" d="M19.6 2.2a2.5 2.5 0 0 0-1.8-1.8C16.2 0 10 0 10 0S3.8 0 2.2.4A2.5 2.5 0 0 0 .4 2.2C0 3.8 0 7 0 7s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C3.8 14 10 14 10 14s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C20 10.2 20 7 20 7s0-3.2-.4-4.8ZM8 10V4l5.2 3L8 10Z"/></svg>
+        <span class="youtube-live-dot" aria-hidden="true"></span><span class="youtube-live-label">LIVE NOW</span>
+      </a>
     </header>
 
     <section class="view active" id="homeView" aria-label="Home">
@@ -682,6 +698,42 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     const campaignRenderMode = new URLSearchParams(window.location.search).get('render') === 'campaign';
     if (campaignRenderMode) document.body.classList.add('campaign-render-mode');
+    // The bot writes this public JSON file when a stream starts or ends.
+    // The badge stays hidden unless the feed confirms a live/starting state.
+    const LIVE_STATUS_URL = './data/live-status.json';
+    async function refreshYoutubeLiveBadge(){
+      const badge=document.getElementById('youtubeLiveBadge');
+      const brandStatus=document.getElementById('headerBrandStatus');
+      if(!badge) return;
+      try{
+        const response=await fetch(LIVE_STATUS_URL+'?t='+Date.now(),{cache:'no-store'});
+        if(!response.ok) throw new Error('Live status unavailable');
+        const data=await response.json();
+        const state=String(data.status||'offline').trim().toLowerCase();
+        const isLive=state==='live';
+        const isStarting=state==='starting';
+        const rawUrl=isLive?(data.watch_url||data.channel_url):(isStarting?data.channel_url:'');
+        let safeUrl='';
+        if(rawUrl){
+          const parsed=new URL(rawUrl,window.location.href);
+          if(parsed.protocol==='https:' && (parsed.hostname==='youtube.com'||parsed.hostname.endsWith('.youtube.com')||parsed.hostname==='youtu.be')) safeUrl=parsed.href;
+        }
+        const show=(isLive||isStarting)&&!!safeUrl;
+        badge.hidden=!show;
+        if(brandStatus) brandStatus.hidden=show;
+        if(show){
+          badge.href=safeUrl;
+          badge.querySelector('.youtube-live-label').textContent=isLive?'LIVE NOW':'STREAM STARTING';
+          badge.setAttribute('aria-label',isLive?'Watch TradeThesis live on YouTube':'Open TradeThesis YouTube channel');
+        }
+      }catch(error){
+        badge.hidden=true;
+        if(brandStatus) brandStatus.hidden=false;
+      }
+    }
+    refreshYoutubeLiveBadge();
+    window.setInterval(refreshYoutubeLiveBadge,30000);
+
     if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#f4f0e8'); tg.setBackgroundColor('#f4f0e8'); } catch(e) {} }
 
     // Named Telegram Mini Apps pass a campaign id with startapp=challenge_<id>.
@@ -1049,9 +1101,10 @@
       const progressText=fmt(progressValue)+'%';
       return '<div class="campaign-hero general global-pocket" role="link" tabindex="0" onclick="window.location.href=&quot;'+challengeUrl(c,source)+'&quot;" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;)window.location.href=&quot;'+challengeUrl(c,source)+'&quot;" aria-label="Open '+escapeHtml(campaignDisplayName(c))+'">'+
         '<div class="global-pocket-top"><span class="tag">TRADETHESIS / GLOBAL · #'+escapeHtml(c.id)+'</span><span class="global-pocket-status">● LIVE CAMPAIGN</span></div>'+
-        '<div class="global-pocket-heading"><div><div class="global-pocket-kicker">ONE CAMPAIGN · MULTIPLE MARKETS</div><h2>Global Multi-Market Challenge</h2>'+
-        '<p>Trade across metals, forex, crypto, energy, global stocks and indices, all within one challenge. Every qualifying trade contributes to the same campaign balance. Your combined profits and losses determine your progress towards one shared target.</p></div>'+
+        '<div class="global-pocket-heading globe-heading"><div><div class="global-pocket-kicker">ONE CAMPAIGN · MULTIPLE MARKETS</div><h2>Global Multi-Market Challenge</h2>'+
+        '<p>Trade across metals, forex, crypto, energy, global stocks and indices, all within one challenge. Every qualifying trade contributes to the same campaign balance. Your combined profits and losses determine your progress towards one shared target.</p>'+
         '<div class="global-pocket-balance"><span>CURRENT BALANCE</span><strong>'+escapeHtml(balance)+'</strong></div></div>'+
+        '<img class="global-pocket-globe" src="./assets/global-market-globe.svg?v=1" alt="" aria-hidden="true"></div>'+
         globalPocketMarketChips()+
         '<div class="global-pocket-metrics"><div><strong>'+progressText+'</strong><span>PROGRESS</span></div>'+
         '<div><strong>'+escapeHtml(target)+'</strong><span>TARGET</span></div>'+
@@ -1140,9 +1193,10 @@
         :'';
       return '<div class="campaign-hero general global-pocket global-pocket-upcoming" role="link" tabindex="0" onclick="window.location.href=&quot;'+challengeUrl(c,source)+'&quot;" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;)window.location.href=&quot;'+challengeUrl(c,source)+'&quot;" aria-label="Open '+escapeHtml(campaignDisplayName(c))+'">'+
         '<div class="global-pocket-top"><span class="tag">TRADETHESIS / GLOBAL</span><span class="global-pocket-status upcoming">UPCOMING CHALLENGE</span></div>'+
-        '<div class="global-pocket-heading upcoming-heading"><div><div class="global-pocket-kicker">YOUR NEXT MULTI-MARKET ROUND</div><h2>Global Multi-Market Challenge</h2>'+
-        '<p>One shared target across metals, forex, crypto, energy, global stocks and indices.</p></div>'+
+        '<div class="global-pocket-heading upcoming-heading globe-heading"><div><div class="global-pocket-kicker">YOUR NEXT MULTI-MARKET ROUND</div><h2>Global Multi-Market Challenge</h2>'+
+        '<p>One shared target across metals, forex, crypto, energy, global stocks and indices.</p>'+
         '<div class="global-pocket-balance"><span>TARGET</span><strong>'+escapeHtml(campaignMoney(c.target_balance,currency))+'</strong></div></div>'+
+        '<img class="global-pocket-globe" src="./assets/global-market-globe.svg?v=1" alt="" aria-hidden="true"></div>'+
         globalPocketMarketChips()+
         briefMarkup+
         '<div class="global-pocket-countdown" data-countdown-target="'+timestamp+'">'+
