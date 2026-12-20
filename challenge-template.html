@@ -16,9 +16,15 @@
     :root{--paper:#f4f0e8;--paper2:#ebe5d9;--ink:#242923;--muted:#73766d;--line:#d9d2c5;--terra:#b95f43;--terra2:#e9c5b5;--sage:#748574;--sage2:#d9e0d4;--gold:#c49a53;--white:#fffdf8;--shadow:0 12px 30px rgba(44,40,32,.07);font-family:"DM Sans",sans-serif;color:var(--ink);background:var(--paper)}
     *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--paper)}a{color:inherit}
     .app{max-width:560px;margin:0 auto;min-height:100dvh;padding:0 18px calc(160px + env(safe-area-inset-bottom))}
-    .topbar{height:62px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);gap:12px}
+    .topbar{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}
     .brand{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
     .brand img{width:38px;height:38px;object-fit:contain}
+    .youtube-live-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;border:1px solid #e2b1a6;border-radius:3px;background:#f7e5df;color:#b6372b;text-decoration:none;font:900 9px "DM Mono",monospace;letter-spacing:.09em;white-space:nowrap;box-shadow:0 2px 6px rgba(130,50,35,.06)}
+    .youtube-live-badge[hidden]{display:none!important}
+    .youtube-live-badge svg{width:17px;height:12px;flex:0 0 auto}
+    .youtube-live-dot{width:6px;height:6px;border-radius:50%;background:#ce2d23;box-shadow:0 0 0 3px rgba(206,45,35,.12);animation:youtubeLivePulse 1.5s ease-in-out infinite}
+    @keyframes youtubeLivePulse{0%,100%{opacity:1}50%{opacity:.42}}
+    @media(max-width:360px){.youtube-live-badge{padding:6px 7px;gap:5px;font-size:8px}.youtube-live-badge svg{width:15px}}
     .eyebrow{font:10px "DM Mono",monospace;text-transform:uppercase;letter-spacing:.15em;color:var(--terra)}
     .page-head{padding:27px 0 18px}.page-head h1{font:600 34px/1.08 "Playfair Display",serif;letter-spacing:-.6px;margin:9px 0 9px;overflow-wrap:anywhere}
     .page-head p{font-size:13px;line-height:1.65;color:var(--muted);margin:0;max-width:470px}
@@ -213,6 +219,10 @@
   <div class="app">
     <header class="topbar">
       <div class="brand"><img src="../../assets/tradethesis-mark.svg" alt="">TRADETHESIS</div>
+      <a class="youtube-live-badge" id="youtubeLiveBadge" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="Watch TradeThesis live on YouTube">
+        <svg viewBox="0 0 20 14" aria-hidden="true"><path fill="currentColor" d="M19.6 2.2a2.5 2.5 0 0 0-1.8-1.8C16.2 0 10 0 10 0S3.8 0 2.2.4A2.5 2.5 0 0 0 .4 2.2C0 3.8 0 7 0 7s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C3.8 14 10 14 10 14s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8C20 10.2 20 7 20 7s0-3.2-.4-4.8ZM8 10V4l5.2 3L8 10Z"/></svg>
+        <span class="youtube-live-dot" aria-hidden="true"></span><span class="youtube-live-label">LIVE NOW</span>
+      </a>
     </header>
     <main>
       <div id="loadingState" class="empty-state" style="margin-top:22px">Loading this challenge…</div>
@@ -551,6 +561,36 @@
     document.addEventListener('visibilitychange',()=>{if(!document.hidden) refreshDetailIfStale(true);});
     window.addEventListener('focus',()=>refreshDetailIfStale(false));
     window.addEventListener('pageshow',()=>refreshDetailIfStale(true));
+  </script>
+
+  <script>
+    async function refreshYoutubeLiveBadge(){
+      const badge=document.getElementById('youtubeLiveBadge');
+      if(!badge) return;
+      try{
+        const response=await fetch('../../data/live-status.json?t='+Date.now(),{cache:'no-store'});
+        if(!response.ok) throw new Error('Live status unavailable');
+        const data=await response.json();
+        const state=String(data.status||'offline').trim().toLowerCase();
+        const isLive=state==='live';
+        const isStarting=state==='starting';
+        const rawUrl=isLive?(data.watch_url||data.channel_url):(isStarting?data.channel_url:'');
+        let safeUrl='';
+        if(rawUrl){
+          const parsed=new URL(rawUrl,window.location.href);
+          if(parsed.protocol==='https:'&&(parsed.hostname==='youtube.com'||parsed.hostname.endsWith('.youtube.com')||parsed.hostname==='youtu.be')) safeUrl=parsed.href;
+        }
+        const show=(isLive||isStarting)&&!!safeUrl;
+        badge.hidden=!show;
+        if(show){
+          badge.href=safeUrl;
+          badge.querySelector('.youtube-live-label').textContent=isLive?'LIVE NOW':'STREAM STARTING';
+          badge.setAttribute('aria-label',isLive?'Watch TradeThesis live on YouTube':'Open TradeThesis YouTube channel');
+        }
+      }catch(error){badge.hidden=true;}
+    }
+    refreshYoutubeLiveBadge();
+    window.setInterval(refreshYoutubeLiveBadge,30000);
   </script>
 </body>
 </html>
