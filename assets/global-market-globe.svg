@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Illustrated globe">
+  <defs>
+    <radialGradient id="ocean" cx="34%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#356c55"/>
+      <stop offset=".58" stop-color="#1c4938"/>
+      <stop offset="1" stop-color="#0d2b21"/>
+    </radialGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f3d58f"/>
+      <stop offset=".48" stop-color="#c49a53"/>
+      <stop offset="1" stop-color="#8d6a35"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f6dfaa"/>
+      <stop offset=".48" stop-color="#c49a53"/>
+      <stop offset="1" stop-color="#6c8d70"/>
+    </linearGradient>
+    <clipPath id="globeClip"><circle cx="90" cy="90" r="72"/></clipPath>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <ellipse cx="92" cy="158" rx="57" ry="9" fill="#06150f" opacity=".34" filter="url(#shadow)"/>
+  <circle cx="90" cy="90" r="77" fill="none" stroke="#e5c57f" stroke-width="1" opacity=".28"/>
+  <circle cx="90" cy="90" r="72" fill="url(#ocean)" stroke="url(#rim)" stroke-width="2.1"/>
+  <g clip-path="url(#globeClip)">
+    <path d="M31 54 43 39 59 34 70 40 73 51 64 58 58 69 48 72 44 85 35 81 29 68Z
+      M67 74 81 68 93 76 98 88 92 99 88 113 80 126 75 117 73 102 65 92Z
+      M101 35 116 31 128 38 139 37 151 48 147 60 134 65 129 77 117 76 109 64 99 59Z
+      M126 84 139 79 152 86 156 99 147 108 140 121 128 124 122 111 116 100Z
+      M40 111 49 105 59 112 56 124 47 132 38 125Z" fill="url(#land)" opacity=".97"/>
+    <path d="M18 90H162 M28 62H152 M28 118H152" fill="none" stroke="#b7d5b9" stroke-width=".8" opacity=".28"/>
+    <ellipse cx="90" cy="90" rx="32" ry="72" fill="none" stroke="#c4d9c3" stroke-width=".85" opacity=".34"/>
+    <ellipse cx="90" cy="90" rx="58" ry="72" fill="none" stroke="#c4d9c3" stroke-width=".85" opacity=".28"/>
+    <path d="M20 90H160" stroke="#f3d58f" stroke-width="1" opacity=".43"/>
+    <path d="M25 55Q90 79 155 55 M25 125Q90 101 155 125" fill="none" stroke="#f3d58f" stroke-width=".85" opacity=".3"/>
+    <path d="M31 43Q63 22 98 20" fill="none" stroke="#fff2ce" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+  </g>
+  <path d="M31 136Q90 168 149 136" fill="none" stroke="#e5c57f" stroke-width="1.1" opacity=".36"/>
+  <circle cx="141" cy="39" r="2.2" fill="#f2d58f"/>
+  <circle cx="29" cy="116" r="1.6" fill="#c5e0c2"/>
+  <circle cx="153" cy="106" r="1.5" fill="#f2d58f"/>
+</svg>
